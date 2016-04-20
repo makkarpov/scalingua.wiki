@@ -1,1 +1,2 @@
-Welcome to the scalingua wiki!
+* [Using with Scala](https://github.com/makkarpov/scalingua/wiki/Using-with-Scala)
+* *Using with Play* (**WIP**)
