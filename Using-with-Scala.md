@@ -1,4 +1,4 @@
-To use Scalingua with plain Scala project (e.g. console or GUI application, for Play! web applications use _this guide_), you need to include Scalingua both as library dependency and SBT plugin. To do this, you should add following lines to build configuration:
+To use Scalingua with plain Scala project (e.g. console or GUI application, for Play! web applications use [this guide](https://github.com/makkarpov/scalingua/wiki/Using-with-Play)), you need to include Scalingua both as library dependency and SBT plugin. To do this, you should add following lines to build configuration:
 
 ----
 
