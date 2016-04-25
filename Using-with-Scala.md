@@ -115,7 +115,7 @@ object Example extends App {
 ```
 ---
 
-The translation of plural strings looks much like the singular ones, using functions `p` and `pc`:
+The translation of plural strings looks can be done either by using string interpolator or, similarly to singular forms, functions `p` and `pc`:
 
 ---
 **Example.scala**:
@@ -126,16 +126,26 @@ import ru.makkarpov.scalingua.I18n._
 object Example extends App {
   val n = Console.in.readLine().toInt
 
-  println(p("There is %(n) dog", "There is %(n) dogs", n))
+  println(p"There is $n dog${S.s}")
   // Works well and produces following entry in `*.pot` file:
   //   #: Example.scala:100
   //   msgid "There is %(n) dog"
   //   msgid_plural "There is %(n) dogs"
   //   msgstr[0] ""
   //   msgstr[1] ""
+  
+  println(p("I have %(n) cat", "I have %(n) cats", n))
+  // Similar to above, but specifies plural form explictly
+
+  val k = 10
+  println(p"${n.nVar} $k")
+  // When multiple integer variables are present, one that
+  // represents plural number must be selected using `.nVar`
 }
 ```
 ---
+
+Here the `S.s` (and also `S.es`) is a pural suffix — an expression of special type (either `Suffix.S` or `Suffix.ES`). When macro will see this expression in interpolation string, it will insert the specified suffix in plural string and remove this variable from interpolation. So `p"I have $n dog${S.s}"` becomes two strings — `"I have %(n) dog"` and `"I have %(n) dogs`". Macros will understand that integer variable `n` means the plural number itself. But if you have multiple integers or longs as interpolation variables, macros will throw error because it's ambiguous. In this case you will need to annotate one of your variables as plural number by specifying `.nVar` after it.
 
 The same restrictions for literals applies to `p` and `pc` functions.  When SBT plugin will compile your translated `*.po` file, it will take header field `Plural-Forms` into account and generate Scala function based on it. This function will select actual plural form.
 
